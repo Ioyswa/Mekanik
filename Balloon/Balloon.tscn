@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cxr2y56581b2i"]
+
+[ext_resource type="Texture2D" uid="uid://c125je0nptssm" path="res://icon.svg" id="1_12dx6"]
+[ext_resource type="Script" uid="uid://c535o6pogvjxx" path="res://Balloon/balloon.gd" id="1_rpx6m"]
+[ext_resource type="Script" uid="uid://dqec8y7rpdnd2" path="res://Balloon/line.gd" id="3_gxany"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5hkbb"]
+normal = Vector2(0, 1)
+distance = -688.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5hkbb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i5rvi"]
+radius = 64.49806
+
+[node name="Balloon" type="Node2D" unique_id=1091125298]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=779349292]
+zoom = Vector2(0.5, 0.5)
+
+[node name="UpperWall" type="StaticBody2D" parent="." unique_id=1438723731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperWall" unique_id=1360477281]
+shape = SubResource("WorldBoundaryShape2D_5hkbb")
+
+[node name="Payload" type="StaticBody2D" parent="." unique_id=1627957867]
+position = Vector2(0, 384)
+
+[node name="Sprite2D" type="Sprite2D" parent="Payload" unique_id=1104152890]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_12dx6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Payload" unique_id=1737875840]
+shape = SubResource("CircleShape2D_5hkbb")
+
+[node name="DampedSpringJoint2D" type="DampedSpringJoint2D" parent="." unique_id=1407538190]
+position = Vector2(0, 336)
+node_a = NodePath("../Payload")
+node_b = NodePath("../Balloon")
+rest_length = 10.0
+stiffness = 64.0
+
+[node name="Balloon" type="RigidBody2D" parent="." unique_id=557170735]
+position = Vector2(-232, 0)
+input_pickable = true
+mass = 5.0
+gravity_scale = -1.0
+script = ExtResource("1_rpx6m")
+
+[node name="Sprite2D" type="Sprite2D" parent="Balloon" unique_id=1980264234]
+texture = ExtResource("1_12dx6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balloon" unique_id=251490124]
+shape = SubResource("CircleShape2D_i5rvi")
+debug_color = Color(0.98440737, 0, 0.34832868, 0.41960785)
+
+[node name="Line" type="Line2D" parent="." unique_id=248842321 node_paths=PackedStringArray("node_a", "node_b")]
+z_index = -1
+width = 5.0
+default_color = Color(0.80099803, 0, 0.27412295, 1)
+script = ExtResource("3_gxany")
+node_a = NodePath("../Balloon")
+node_b = NodePath("../Payload")
+
+[connection signal="input_event" from="Balloon" to="Balloon" method="_on_input_event"]
