@@ -31,4 +31,4 @@ Eksplorasi fisika gaya angkat (*buoyancy*/gaya apung udara) dan interaksi antar-
 
 1. *Clone* repositori ini ke komputer lokal Anda:
    ```bash
-   git clone [https://github.com/Ioyswa/Mekanik.git](https://github.com/Ioyswa/Mekanik.git)
+   git clone https://github.com/Ioyswa/Mekanik.git
